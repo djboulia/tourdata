@@ -62,6 +62,25 @@ class RoundDetailsDto {
   readonly 4!: RoundScoresDto;
 }
 
+class CourseDto {
+  @ApiProperty({
+    description: 'Course name',
+    example: 'Waialae Country Club',
+  })
+  readonly name!: string;
+
+  @ApiProperty({
+    description: 'Course par',
+    example: '72',
+  })
+  readonly par!: string;
+
+  @ApiProperty({
+    description: 'Course yardage',
+    example: '7,000',
+  })
+  readonly yardage!: string;
+}
 class ScoresDto {
   @ApiProperty({
     description: 'Round 1 score',
@@ -172,7 +191,17 @@ export class TournamentDto {
   readonly end!: string;
 
   @ApiProperty({
-    description: 'Scoring ffor this player in the tournament',
+    description: 'Course details for the tournament',
+    example: {
+      name: 'Waialae Country Club',
+      par: '72',
+      yardage: '7,000',
+    },
+  })
+  readonly course!: CourseDto;
+
+  @ApiProperty({
+    description: 'Scoring for this player in the tournament',
     example: [
       {
         1: '70',
