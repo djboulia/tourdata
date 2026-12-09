@@ -6,24 +6,11 @@ This exposes an API which fetches PGA Tour Tournament data. Player rankings, Sea
 
 ### Enviroment variables:
 
+`env.example` shows the required environment variables and their format. You will need valid AWS credentials to access the S3 bucket for saving and retreieving archived stats.
+
 `NO_ARCHIVE`
 
-- if set, the server will skip archiving data to S3 bucket. Can be useful for testing.
-
-### Config file:
-
-`server/config.local.json`:
-
-Archived stats are stored in an S3 bucket. To access the bucket, you will need to provide the access key and secret key in the `config.local.json` file. The file should look like this:
-
-```json
-{
-  "storageConfig": {
-    "accessKeyId": "xxx",
-    "secretAccessKey": "xxx"
-  }
-}
-```
+- if set, the server will skip archiving data to S3 bucket. Can be useful for testing as every restart will kick off an archive operation.
 
 ## Testing and test files
 
@@ -35,6 +22,27 @@ Archived stats are stored in an S3 bucket. To access the bucket, you will need t
 
 - stand alone test files that exercise the tourdata API which in turn calls the PGA Tour API
 
+## NestJS Details
+
+This project was rebuilt in late 2026 using the NestJS framework and TypeScript from the original Loopback/Javascript implementation.
+
+[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+
+## Project setup
+
+```bash
+$ npm install
 ```
 
+## Compile and run the project
+
+```bash
+# development
+$ npm run start
+
+# watch mode
+$ npm run start:dev
+
+# production mode
+$ npm run start:prod
 ```
